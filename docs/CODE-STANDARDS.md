@@ -93,10 +93,24 @@ const CreateThreadOptionsSchema = z.object({
 
 type CreateThreadOptions = z.infer<typeof CreateThreadOptionsSchema>;
 
-function createThread(options: CreateThreadOptions) {
+const CreateThreadContract = z.function({
+  input: [CreateThreadOptionsSchema],
+  output: z.object({
+    id: z.string().describe("Identificador da thread criada."),
+  }),
+});
+
+const createThread = CreateThreadContract.implement((options) => {
   // implementação
-}
+  return { id: "thread-id" };
+});
 ```
+
+O contrato Zod define a assinatura da função e fornece o tipo de `options` e do
+retorno para o TypeScript. `.implement()` envolve a implementação com validação
+de entrada e saída em tempo de execução. No Zod 4, `z.function()` é uma fábrica
+de funções validadas, não um schema Zod comum; para funções assíncronas existe
+`.implementAsync()`.
 
 **Motivo informado por Viviane:** contratos baseados em objetos permitem
 adicionar campos com clareza e ajudam a manter compatibilidade à medida que
@@ -118,6 +132,7 @@ parsear e validar, para não repetir validações internas sem necessidade.
 - Há exceções para funções pequenas e puras, callbacks de biblioteca ou parâmetros que naturalmente são um único valor?
 - Em classes base, como schemas e opções de subclasses estendem o contrato sem quebrar substituibilidade?
 - O padrão exige `.describe()` ou permite `.meta({ description: ... })` conforme a versão do Zod adotada?
+- Vamos exigir `z.function(...).implement(...)` para contratos de função em fronteiras entre módulos, além de inferir os tipos do schema?
 
 ### Regra de documentação — referências de ferramentas e bibliotecas
 
