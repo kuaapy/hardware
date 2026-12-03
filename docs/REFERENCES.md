@@ -7,7 +7,7 @@ biblioteca ou protocolo for selecionado.
 | Tecnologia | Papel no projeto | Documentação oficial | Estado |
 | --- | --- | --- | --- |
 | Remeda | Transformações de dados e composição com `pipe` | https://remedajs.com/docs/ | Em avaliação |
-| Zod | Schemas, validação e descrição de contratos | https://zod.dev/metadata#describe | Em avaliação |
+| Zod | Schemas, validação e descrição de contratos | https://zod.dev/metadata?id=describe#describe | Em avaliação |
 
 ## Como manter
 
