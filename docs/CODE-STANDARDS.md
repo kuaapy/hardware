@@ -80,6 +80,11 @@ descrito com um schema Zod. Cada campo relevante também recebe uma descrição
 com `.describe()` para explicar seu significado e orientar quem lê ou consome o
 contrato. A regra não é apenas validar dados: o schema também documenta a API.
 
+**Nota da documentação atual do Zod:** `.describe()` continua disponível e
+associa uma descrição ao schema. A documentação atual recomenda `.meta()` como
+interface mais geral de metadados; a escolha entre `.describe()` e
+`.meta({ description: ... })` ainda precisa ser fechada para o padrão do projeto.
+
 ```ts
 const CreateThreadOptionsSchema = z.object({
   workspaceId: z.string().describe("Identificador do workspace da thread."),
@@ -112,6 +117,7 @@ parsear e validar, para não repetir validações internas sem necessidade.
 - Fazemos `parse` em cada chamada ou validamos ao entrar numa fronteira confiável e usamos o tipo inferido internamente?
 - Há exceções para funções pequenas e puras, callbacks de biblioteca ou parâmetros que naturalmente são um único valor?
 - Em classes base, como schemas e opções de subclasses estendem o contrato sem quebrar substituibilidade?
+- O padrão exige `.describe()` ou permite `.meta({ description: ... })` conforme a versão do Zod adotada?
 
 ### Regra de documentação — referências de ferramentas e bibliotecas
 
