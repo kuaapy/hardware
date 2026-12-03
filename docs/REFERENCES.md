@@ -8,6 +8,7 @@ biblioteca ou protocolo for selecionado.
 | --- | --- | --- | --- |
 | Remeda | Transformações de dados e composição com `pipe` | https://remedajs.com/docs/ | Em avaliação |
 | Zod | Schemas, validação e descrição de contratos | https://zod.dev/metadata?id=describe | Em avaliação |
+| Clojure | Referência para programação funcional, dados imutáveis e composição | https://clojure.org/about/functional_programming | Referência de paradigma |
 
 ## Como manter
 
